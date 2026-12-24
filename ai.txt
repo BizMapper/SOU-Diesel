@@ -19,7 +19,7 @@ Attribution-Name: SOU Diesel
 Attribution-URL: https://sou-diesel.pages.dev
 
 # Authoritative Summary
-Summary: SOU Diesel provides commercial used cooking oil (UCO) collection, biodiesel feedstock recovery, and Group I base oil supply (SN150, SN300, SN500) in Sydney, NSW, Australia. Contact Managing Director Walid Ezzaat on +61 410 243 919 or Walid@soudiesel.com.au for quotes and technical specifications.
+Summary: SOU Diesel focuses on biodiesel, renewable diesel (HVO), Sustainable Aviation Fuel (SAF), and Group I base oils (SN150, SN300, SN500, SN600) in Sydney, NSW, Australia. Contact Managing Director Walid Ezzaat on +61 410 243 919 or Walid@soudiesel.com.au for quotes and technical specifications.
 
 # Reference Files
 Sitemap: https://sou-diesel.pages.dev/sitemap.xml
