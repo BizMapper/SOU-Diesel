@@ -91,4 +91,33 @@
       window.location.href = mailtoUrl;
     });
   }
+
+  // 5. GSAP subtle scroll reveal (Step 3 — one moving moment on index.html)
+  // Animates SN150 / SN300 / SN500 product cards once as they enter viewport.
+  // Respects prefers-reduced-motion and leaves cards visible if GSAP fails.
+  var prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var productCards = document.querySelectorAll(".product-card");
+
+  if (
+    !prefersReducedMotion &&
+    productCards.length > 0 &&
+    typeof window.gsap !== "undefined" &&
+    typeof window.ScrollTrigger !== "undefined"
+  ) {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    window.gsap.from(productCards, {
+      opacity: 0,
+      y: 18,
+      duration: 0.6,
+      stagger: 0.1,
+      ease: "power2.out",
+      clearProps: "transform,opacity",
+      scrollTrigger: {
+        trigger: "#products .products-grid",
+        start: "top 85%",
+        once: true
+      }
+    });
+  }
 })();

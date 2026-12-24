@@ -568,6 +568,13 @@
     </div>
   </footer>
 
+  <!-- ======================================================================
+       GSAP Motion (Step 3: One subtle moving moment on this page)
+       Pinned CDN scripts with defer so HTML parsing and LCP stay fast.
+       ====================================================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
   <!-- Vanilla JS (defer keeps HTML parsing unblocked for Lighthouse 100) -->
   <script src="/script.js" defer></script>
 </body>
