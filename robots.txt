@@ -1,0 +1,25 @@
+# SOU Diesel — robots.txt
+# Canonical domain: https://soudiesel.com.au
+# Controls search engine and AI crawler access.
+
+User-agent: *
+Allow: /
+
+# Major AI / Answer Engine crawlers explicitly allowed for GEO & AEO visibility
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Canonical XML sitemap location
+Sitemap: https://soudiesel.com.au/sitemap.xml

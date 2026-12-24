@@ -1,0 +1,809 @@
+/* ==========================================================================
+   SOU Diesel — Stylesheet (Option A: Executive Card Match)
+   Matches Front.png / Back.png: deep pine emerald, antique gold, warm ivory.
+   Every color pair is tuned to pass WCAG AA/AAA (7:1+ contrast for body/links).
+   ========================================================================== */
+
+/* --- EDIT: Brand Design Tokens (Colors, Typography, Spacing) --- */
+:root {
+  /* Core surfaces sampled from business card */
+  --bg-deep: #062b20;         /* Primary page background */
+  --bg-surface: #0a3b2c;      /* Elevated card / alternating section */
+  --bg-surface-alt: #083226;  /* Subtle inner band */
+  --bg-input: #041f17;        /* High-contrast form input surface */
+  --bg-navy: #0b2838;         /* Echoes the "U" in the SOU logo */
+
+  /* Gold accents (bright enough for small text >= 7.8:1 on emerald) */
+  --gold: #e8c978;            /* Primary gold text, headings, links */
+  --gold-btn: #e5c36b;        /* Primary CTA button fill */
+  --gold-btn-hover: #f0d384;  /* Button hover fill */
+  --gold-line: rgba(217, 182, 92, 0.36); /* Decorative card hairline */
+  --gold-line-strong: rgba(217, 182, 92, 0.65);
+
+  /* Typography colors */
+  --text-main: #f4f1e8;       /* Warm ivory body text (~13.8:1 on #062b20) */
+  --text-muted: #ced8d2;      /* Sage-ivory secondary text (~10.6:1 on #062b20) */
+  --text-on-gold: #062b20;    /* Deep pine on gold buttons (~9.0:1) */
+
+  /* Typography families */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Layout measurements */
+  --container-max: 1140px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --section-pad: clamp(3.5rem, 7vw, 6rem);
+  --transition: 0.2s ease;
+}
+
+/* --- Base Reset --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-main);
+  background-color: var(--bg-deep);
+  background-image: radial-gradient(circle at 80% 10%, #0d4736 0%, #062b20 52%);
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition);
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--gold-btn-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Skip link for keyboard & screen-reader accessibility */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--gold-btn);
+  color: var(--text-on-gold);
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+  z-index: 1000;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+/* --- Utility Container & Typography --- */
+.container {
+  width: min(100% - 2rem, var(--container-max));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-pad);
+  border-top: 1px solid var(--gold-line);
+}
+
+.section-alt {
+  background-color: var(--bg-surface-alt);
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  color: var(--text-main);
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5.2vw, 3.9rem);
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: clamp(1.95rem, 3.6vw, 2.75rem);
+}
+
+h3 {
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  color: var(--text-muted);
+  max-width: 60ch;
+}
+
+.section-header {
+  max-width: 680px;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.gold-rule {
+  width: 64px;
+  height: 2px;
+  background-color: var(--gold);
+  margin: 1rem 0 1.5rem;
+  border: 0;
+}
+
+/* --- Buttons --- */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  margin-top: 1.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1.5rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--gold-btn);
+  color: var(--text-on-gold);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--gold-btn-hover);
+  color: var(--text-on-gold);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--gold);
+  border-color: var(--gold-line-strong);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background-color: rgba(232, 201, 120, 0.12);
+  border-color: var(--gold);
+  color: var(--gold-btn-hover);
+}
+
+/* --- Header & Navigation --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(6, 43, 32, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--gold-line);
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 74px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.brand img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.brand span {
+  color: var(--gold);
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--gold-line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--gold);
+  padding: 0.45rem 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--gold);
+}
+
+.nav-links .nav-cta {
+  padding: 0.5rem 1.05rem;
+  background-color: var(--gold-btn);
+  color: var(--text-on-gold);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+.nav-links .nav-cta:hover,
+.nav-links .nav-cta:focus-visible {
+  background-color: var(--gold-btn-hover);
+  color: var(--text-on-gold);
+}
+
+/* --- Section 1: Hero (Above the Fold) --- */
+.hero {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  border-top: 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.hero-title span {
+  color: var(--gold);
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--gold-line);
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.hero-meta a {
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.hero-meta a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+/* Framed emblem card echoing Front.png business card */
+.hero-card {
+  position: relative;
+  background: linear-gradient(160deg, #0b4131 0%, #05231a 100%);
+  border: 1px solid var(--gold-line-strong);
+  border-radius: var(--radius-md);
+  padding: clamp(2rem, 4vw, 3rem);
+  text-align: center;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--gold-line);
+  border-radius: calc(var(--radius-md) - 3px);
+  pointer-events: none;
+}
+
+.hero-logo {
+  width: min(100%, 300px);
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  margin: 0 auto 1rem;
+}
+
+.hero-card-caption {
+  margin: 0;
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero-card-sub {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* --- Section 2: Used Cooking Oil Collection (3-Step Process) --- */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.step-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+}
+
+.step-number {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold);
+  margin-bottom: 0.85rem;
+}
+
+.step-card p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.service-strip {
+  margin-top: 2rem;
+  padding: 1.35rem 1.75rem;
+  background-color: rgba(11, 40, 56, 0.45);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-main);
+}
+
+.service-strip p {
+  margin: 0;
+}
+
+/* --- Section 3: Products (SN150 / SN300 / SN500) --- */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-md);
+  padding: 1.85rem;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.product-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.product-grade {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 0.4rem;
+}
+
+.product-card h3 {
+  font-size: 1.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.product-card p {
+  color: var(--text-muted);
+  margin: 0 0 1.25rem;
+}
+
+.product-list {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border-top: 1px solid var(--gold-line);
+}
+
+.product-list li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(217, 182, 92, 0.2);
+  font-size: 0.92rem;
+  color: var(--text-main);
+}
+
+.product-card .btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* Accessible Comparison Table */
+.table-wrap {
+  margin-top: 2.5rem;
+  overflow-x: auto;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+
+caption {
+  text-align: left;
+  padding: 1rem 1.25rem 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid var(--gold-line);
+  font-size: 0.94rem;
+}
+
+thead th {
+  color: var(--gold);
+  font-weight: 600;
+  background-color: rgba(4, 31, 23, 0.6);
+}
+
+tbody td {
+  color: var(--text-main);
+}
+
+/* --- Section 4: About SOU Diesel --- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: start;
+}
+
+.director-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--gold-line-strong);
+  border-radius: var(--radius-md);
+  padding: 1.85rem;
+}
+
+.director-card h3 {
+  color: var(--gold);
+  margin-bottom: 0.25rem;
+}
+
+.director-role {
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--gold-line);
+}
+
+.contact-list li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(217, 182, 92, 0.2);
+  font-size: 0.95rem;
+}
+
+.contact-list strong {
+  color: var(--gold);
+  display: inline-block;
+  min-width: 78px;
+}
+
+/* --- Section 5: FAQ (AEO / GEO Direct Answers) --- */
+.faq-list {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 820px;
+}
+
+.faq-item {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.4rem;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-main);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  margin: 0.85rem 0 0;
+  color: var(--text-muted);
+}
+
+/* --- Section 6: Quote / Contact Form --- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: start;
+}
+
+.quote-form {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-md);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field {
+  margin-bottom: 1.15rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  color: var(--text-main);
+  background-color: var(--bg-input);
+  border: 1px solid var(--gold-line-strong);
+  border-radius: var(--radius-sm);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #b4c4bc;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--gold);
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.form-note {
+  margin: 0.9rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.form-status {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gold);
+  background-color: rgba(232, 201, 120, 0.12);
+  color: var(--text-main);
+  font-size: 0.92rem;
+}
+
+/* --- Legal / Error Pages --- */
+.prose-page {
+  max-width: 780px;
+}
+
+.prose-page h2 {
+  font-size: 1.65rem;
+  margin-top: 2.25rem;
+  color: var(--gold);
+}
+
+.prose-page ul {
+  color: var(--text-muted);
+  padding-left: 1.25rem;
+}
+
+.error-hero {
+  text-align: center;
+  max-width: 620px;
+  margin-inline: auto;
+  padding-block: clamp(4rem, 10vw, 7rem);
+}
+
+.error-code {
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 12vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold);
+  margin: 0 0 1rem;
+}
+
+/* --- Footer --- */
+.site-footer {
+  border-top: 1px solid var(--gold-line-strong);
+  background-color: #041e16;
+  padding-block: 2.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem 2rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links a {
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+/* --- Responsive Breakpoints (Tablet & Mobile) --- */
+@media (max-width: 920px) {
+  .hero-grid,
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .steps-grid,
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-card {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+    background-color: #05231a;
+    border-bottom: 1px solid var(--gold-line-strong);
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
