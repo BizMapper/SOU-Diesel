@@ -1,9 +1,9 @@
 /* ==========================================================================
    SOU Diesel — Minimal Vanilla JavaScript
-   Handles: mobile menu toggle, product-to-quote prefill, quote form mailto
-            handoff, and dynamic footer year.
-   EDIT: To connect a backend endpoint (Cloudflare Workers / Formspree /
-         Web3Forms), replace the mailto block inside the submit handler.
+   Handles: mobile menu toggle, product-to-quote prefill, FormSubmit AJAX
+            submission, GSAP product reveal, and dynamic footer year.
+   EDIT: To switch backend endpoint (Cloudflare Workers / Formspree /
+         Web3Forms), update FORMSUBMIT_ENDPOINT below.
    ========================================================================== */
 
 (function () {
