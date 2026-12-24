@@ -88,42 +88,60 @@
       status.hidden = false;
       status.textContent = "Sending your request...";
 
+      var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var timeoutId = controller
+        ? setTimeout(function () { controller.abort(); }, 10000)
+        : null;
+
+      var payload = new FormData();
+      payload.append("_subject", "SOU Diesel Quote Request — " + inquiry);
+      payload.append("_template", "table");
+      payload.append("name", name);
+      payload.append("company", company || "Not provided");
+      payload.append("email", email);
+      payload.append("phone", phone || "Not provided");
+      payload.append("inquiry", inquiry);
+      payload.append("details", details);
+
       fetch(FORMSUBMIT_ENDPOINT, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
           "Accept": "application/json"
         },
-        body: JSON.stringify({
-          _subject: "SOU Diesel Quote Request — " + inquiry,
-          _template: "table",
-          name: name,
-          company: company || "Not provided",
-          email: email,
-          phone: phone || "Not provided",
-          inquiry: inquiry,
-          details: details
-        })
+        body: payload,
+        signal: controller ? controller.signal : undefined
       })
         .then(function (response) {
-          if (!response.ok) {
-            throw new Error("Submission failed");
+          return response.json().then(function (data) {
+            if (!response.ok || data.success === "false" || data.success === false) {
+              throw new Error(data.message || "Submission failed");
+            }
+            return data;
+          });
+        })
+        .then(function (data) {
+          status.hidden = false;
+          if (data.message && String(data.message).toLowerCase().indexOf("activation") !== -1) {
+            status.innerHTML =
+              "Almost done! FormSubmit sent a one-time <strong>activation email</strong> to <strong>Walid@soudiesel.com.au</strong>. Click <strong>Activate Form</strong> in that email to enable delivery.";
+          } else {
+            status.innerHTML =
+              "Thank you! Your quote request for <strong>" + inquiry +
+              "</strong> has been sent to <strong>Walid@soudiesel.com.au</strong>. We will get back to you shortly.";
+            form.reset();
           }
-          return response.json();
         })
-        .then(function () {
+        .catch(function (err) {
           status.hidden = false;
-          status.innerHTML =
-            "Thank you! Your quote request for <strong>" + inquiry +
-            "</strong> has been sent to <strong>Walid@soudiesel.com.au</strong>. We will get back to you shortly.";
-          form.reset();
-        })
-        .catch(function () {
-          status.hidden = false;
-          status.innerHTML =
-            "We could not send the form automatically. Please email <a href=\"mailto:Walid@soudiesel.com.au\">Walid@soudiesel.com.au</a> or call <a href=\"tel:+61410243919\">+61 410 243 919</a> directly.";
+          var isTimeout = err && err.name === "AbortError";
+          status.innerHTML = isTimeout
+            ? "The request took too long to respond. Please email <a href=\"mailto:Walid@soudiesel.com.au\">Walid@soudiesel.com.au</a> or call <a href=\"tel:+61410243919\">+61 410 243 919</a> directly."
+            : "We could not send the form automatically. Please email <a href=\"mailto:Walid@soudiesel.com.au\">Walid@soudiesel.com.au</a> or call <a href=\"tel:+61410243919\">+61 410 243 919</a> directly.";
         })
         .finally(function () {
+          if (timeoutId) {
+            clearTimeout(timeoutId);
+          }
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.textContent = "Send Quote Request";
