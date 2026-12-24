@@ -44,11 +44,21 @@
     });
   });
 
-  // 4. Quote form validation + pre-filled email handoff
+  // 4. Quote form validation + FormSubmit AJAX submission
+  // EDIT: Replace FORMSUBMIT_ENDPOINT with FormSubmit's masked token URL
+  //       after activation if you prefer not to expose the raw email address.
+  var FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/Walid@soudiesel.com.au";
   var form = document.getElementById("quote-form");
   var status = document.getElementById("form-status");
+  var submitBtn = document.getElementById("submit-btn");
 
   if (form && status) {
+    // Show confirmation if redirected back via standard POST _next fallback
+    if (window.location.search.indexOf("sent=true") !== -1) {
+      status.hidden = false;
+      status.textContent = "Thank you — your quote request has been sent. We will respond shortly.";
+    }
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
 
@@ -58,6 +68,11 @@
       var phone = form.elements.phone.value.trim();
       var inquiry = form.elements.inquiry.value;
       var details = form.elements.details.value.trim();
+      var honey = form.elements._honey ? form.elements._honey.value : "";
+
+      if (honey) {
+        return; // Ignore automated bot submissions
+      }
 
       if (!name || !email || !details) {
         status.hidden = false;
@@ -65,30 +80,55 @@
         return;
       }
 
-      var subject = "SOU Diesel Quote Request — " + inquiry;
-      var bodyLines = [
-        "Name: " + name,
-        "Company / Venue: " + (company || "Not provided"),
-        "Email: " + email,
-        "Phone: " + (phone || "Not provided"),
-        "Inquiry Type: " + inquiry,
-        "",
-        "Details:",
-        details
-      ];
-
-      var mailtoUrl =
-        "mailto:Walid@soudiesel.com.au?subject=" +
-        encodeURIComponent(subject) +
-        "&body=" +
-        encodeURIComponent(bodyLines.join("\n"));
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+      }
 
       status.hidden = false;
-      status.innerHTML =
-        "Opening your email client to send this request to <strong>Walid@soudiesel.com.au</strong>. " +
-        "If nothing opens, email us directly or call <a href=\"tel:+61410243919\">+61 410 243 919</a>.";
+      status.textContent = "Sending your request...";
 
-      window.location.href = mailtoUrl;
+      fetch(FORMSUBMIT_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          _subject: "SOU Diesel Quote Request — " + inquiry,
+          _template: "table",
+          name: name,
+          company: company || "Not provided",
+          email: email,
+          phone: phone || "Not provided",
+          inquiry: inquiry,
+          details: details
+        })
+      })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error("Submission failed");
+          }
+          return response.json();
+        })
+        .then(function () {
+          status.hidden = false;
+          status.innerHTML =
+            "Thank you! Your quote request for <strong>" + inquiry +
+            "</strong> has been sent to <strong>Walid@soudiesel.com.au</strong>. We will get back to you shortly.";
+          form.reset();
+        })
+        .catch(function () {
+          status.hidden = false;
+          status.innerHTML =
+            "We could not send the form automatically. Please email <a href=\"mailto:Walid@soudiesel.com.au\">Walid@soudiesel.com.au</a> or call <a href=\"tel:+61410243919\">+61 410 243 919</a> directly.";
+        })
+        .finally(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send Quote Request";
+          }
+        });
     });
   }
 

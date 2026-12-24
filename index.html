@@ -481,9 +481,12 @@
     </section>
 
     <!-- ====================================================================
-         SECTION 6: QUOTE / CONTACT FORM
-         EDIT: To send server-side via Formspree, Web3Forms, or Cloudflare
-               Workers API, update the form endpoint note inside script.js.
+         SECTION 6: QUOTE / CONTACT FORM (Powered by FormSubmit.co)
+         NOTE: On the first live submission, FormSubmit emails a one-time
+               activation link to Walid@soudiesel.com.au. Click it once
+               to activate all future quote emails.
+         EDIT: To hide your email in HTML later, replace the address in
+               action="" and script.js with FormSubmit's masked token.
          ==================================================================== -->
     <section class="section section-alt" id="contact">
       <div class="container contact-grid">
@@ -499,7 +502,14 @@
           </p>
         </div>
 
-        <form class="quote-form" id="quote-form" novalidate>
+        <form class="quote-form" id="quote-form" action="https://formsubmit.co/Walid@soudiesel.com.au" method="POST" novalidate>
+          <!-- FormSubmit configuration fields -->
+          <input type="hidden" name="_subject" value="New SOU Diesel Quote Request">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://soudiesel.com.au/?sent=true#contact">
+          <!-- Spam honeypot field (hidden from real users) -->
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
           <div class="form-row">
             <div class="field">
               <label for="full-name">Full Name *</label>
@@ -539,9 +549,9 @@
             <textarea id="details" name="details" rows="4" required placeholder="Share your suburb, estimated litres/tonnes, and preferred timing."></textarea>
           </div>
 
-          <button class="btn btn-primary" type="submit">Send Quote Request</button>
+          <button class="btn btn-primary" type="submit" id="submit-btn">Send Quote Request</button>
           <p class="form-note">
-            Submitting opens your email client pre-addressed to <a href="mailto:Walid@soudiesel.com.au">Walid@soudiesel.com.au</a>. See our <a href="/privacy-policy.html">Privacy Policy</a> for how we handle inquiries.
+            Sent securely via FormSubmit to <a href="mailto:Walid@soudiesel.com.au">Walid@soudiesel.com.au</a>. See our <a href="/privacy-policy.html">Privacy Policy</a> for how we handle inquiries.
           </p>
           <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
         </form>
