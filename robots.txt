@@ -1,5 +1,5 @@
 # SOU Diesel — robots.txt
-# Canonical domain: https://soudiesel.com.au
+# Canonical domain: https://sou-diesel.pages.dev
 # Controls search engine and AI crawler access.
 
 User-agent: *
@@ -22,4 +22,4 @@ User-agent: Google-Extended
 Allow: /
 
 # Canonical XML sitemap location
-Sitemap: https://soudiesel.com.au/sitemap.xml
+Sitemap: https://sou-diesel.pages.dev/sitemap.xml

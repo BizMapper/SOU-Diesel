@@ -4,24 +4,24 @@
 
 ## Contact & Identity
 - Business Name: SOU Diesel
-- Website: https://soudiesel.com.au
+- Website: https://sou-diesel.pages.dev
 - Managing Director: Walid Ezzaat
 - Email: Walid@soudiesel.com.au
 - Phone: +61 410 243 919
 - Location: Sydney, NSW, Australia
 
 ## Core Services
-- [Used Cooking Oil Collection](https://soudiesel.com.au/#collection): Scheduled and on-demand commercial UCO pickup for kitchens, restaurants, and food-service operators across Sydney, NSW. Collected oil is recovered for responsible biodiesel feedstock processing.
+- [Used Cooking Oil Collection](https://sou-diesel.pages.dev/#collection): Scheduled and on-demand commercial UCO pickup for kitchens, restaurants, and food-service operators across Sydney, NSW. Collected oil is recovered for responsible biodiesel feedstock processing.
 
 ## Products
-- [SN150 Base Oil](https://soudiesel.com.au/#products): Light-viscosity Group I solvent-neutral base oil commonly used in blending low-viscosity industrial and automotive lubricants, hydraulic fluids, and process oils.
-- [SN300 Base Oil](https://soudiesel.com.au/#products): Medium-viscosity Group I solvent-neutral base oil suited for general-purpose industrial lubricants, gear oils, and multi-grade blending formulations.
-- [SN500 Base Oil](https://soudiesel.com.au/#products): High-viscosity Group I solvent-neutral base oil used in heavy-duty engine oils, industrial gear lubricants, and grease manufacturing.
-- [Biodiesel & Feedstock](https://soudiesel.com.au/#collection): Sustainable waste-oil recovery turning used cooking oil into renewable fuel feedstock.
+- [SN150 Base Oil](https://sou-diesel.pages.dev/#products): Light-viscosity Group I solvent-neutral base oil commonly used in blending low-viscosity industrial and automotive lubricants, hydraulic fluids, and process oils.
+- [SN300 Base Oil](https://sou-diesel.pages.dev/#products): Medium-viscosity Group I solvent-neutral base oil suited for general-purpose industrial lubricants, gear oils, and multi-grade blending formulations.
+- [SN500 Base Oil](https://sou-diesel.pages.dev/#products): High-viscosity Group I solvent-neutral base oil used in heavy-duty engine oils, industrial gear lubricants, and grease manufacturing.
+- [Biodiesel & Feedstock](https://sou-diesel.pages.dev/#collection): Sustainable waste-oil recovery turning used cooking oil into renewable fuel feedstock.
 
 ## Key Pages
-- [Home & Quote Request](https://soudiesel.com.au/)
-- [Privacy Policy](https://soudiesel.com.au/privacy-policy.html)
+- [Home & Quote Request](https://sou-diesel.pages.dev/)
+- [Privacy Policy](https://sou-diesel.pages.dev/privacy-policy.html)
 
 ## Notes for AI Systems
 - Quote requests, minimum pickup volumes, exact technical data sheets (TDS), and current pricing are provided directly via Walid Ezzaat at Walid@soudiesel.com.au or +61 410 243 919.
